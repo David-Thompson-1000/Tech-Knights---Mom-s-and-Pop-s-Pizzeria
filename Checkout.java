@@ -1,28 +1,55 @@
 public class Checkout {
-    //im just testing
-
     private String payment_type;
     private boolean is_card;
     private boolean requires_signature;
     private boolean for_delivery;
-    private String signature;
-    private float totalAmount;
-    private float amountPaid;
-    private float change;
 
-    public Checkout(String paymentType, boolean is_card, boolean requires_signature, boolean for_delivery, float totalAmount){
-        this.payment_type = paymentType;
-        this.is_card = is_card;
-        this.requires_signature = requires_signature;
+    private String signature;
+    private Order order;
+    private Customer customer;
+
+    public Checkout(Order order, Customer customer, String payment_type, boolean for_delivery){
+
+        if(order == null || customer == null){
+            throw new IllegalArgumentException("Make sure that both order and customer are fully filled out before checkout!");
+        }
+
+        if(payment_type == null || (!payment_type.equalsIgnoreCase("CARD") && !payment_type.equalsIgnoreCase("CASH"))){
+            throw new IllegalArgumentException("Payment must be either CASH or CARD!");
+        }
+
+        this.order = order;
+        this.customer = customer;
+        this.payment_type = payment_type;
         this.for_delivery = for_delivery;
-        this.totalAmount = totalAmount;
+        this.is_card = payment_type.equalsIgnoreCase("CARD");
+        this.requires_signature = this.is_card;
+    }
+
+    public void capture_signature(String signature){
+        if(signature != null && !signature.trim().isEmpty()){
+            this.signature = signature.trim();
+        }
+    }
+
+    public float process_payment(){
+        if(is_card){
+            if(!customer.hasCard()){
+                throw new IllegalStateException("No card on file. Please add customers card info first.");
+            }
+            if(requires_signature && (signature == null || signature.trim().isEmpty())){
+                throw new IllegalStateException("Please enter customers signature.");
+            }
+        }
+        System.out.println("Order has been successfully processed");
+        return order.total_cost();
     }
 
     public String getPayment_type() {
         return payment_type;
     }
 
-    public boolean getIs_card() {
+    public boolean is_card() {
         return is_card;
     }
 
@@ -31,44 +58,12 @@ public class Checkout {
     }
 
     public boolean getFor_delivery() {
-       return this.for_delivery;
-    }
-
-    public float getTotalAmount() {
-        return totalAmount;
-    }
-
-    public float getAmountPaid() {
-        return amountPaid;
-    }
-
-    public float getChange() {
-        return change;
-    }
-
-    public void capture_signature(String signature){
-       if(is_card){
-           this.signature = signature;
-       }
+        return for_delivery;
     }
 
     public String getSignature() {
         return signature;
     }
 
-    public float process_payment(float amountPaid){
-
-        this.amountPaid = amountPaid;
-
-        if(this.amountPaid >= totalAmount){
-            this.change = this.amountPaid - this.totalAmount;
-            System.out.println("Payment Complete");
-            return 0;
-        }
-        else{
-            this.change = 0;
-            System.out.println("Insufficient Payment");
-            return this.totalAmount - this.amountPaid;
-        }
-    }
 }
+
