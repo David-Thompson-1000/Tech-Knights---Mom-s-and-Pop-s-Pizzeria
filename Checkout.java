@@ -1,4 +1,5 @@
 public class Checkout {
+    //im just testing
 
     private String payment_type;
     private boolean is_card;
