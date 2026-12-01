@@ -152,6 +152,12 @@ public class Main {
         JButton checkoutBtn = createStyledButton("Checkout", new Color(40, 16, 200));
         leftPanel.add(checkoutBtn, BorderLayout.SOUTH);
 
+        checkoutBtn.addActionListener(e -> {
+            frame.setVisible(false);
+            CheckoutPage.launch(currentOrder);
+        });
+
+
         frame.add(leftPanel, BorderLayout.WEST);
 
         JPanel cardContainer = new JPanel(new CardLayout());
@@ -405,11 +411,17 @@ public class Main {
 
         JPanel bottomBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 10));
         bottomBar.setBackground(new Color(230, 230, 230));
-        bottomBar.add(new JButton("Log out"));
+        JButton logout = new JButton("Log out");
+        bottomBar.add(logout);
         bottomBar.add(new JButton("User"));
         bottomBar.add(new JButton("Menu"));
         bottomBar.add(new JButton("More"));
         frame.add(bottomBar, BorderLayout.SOUTH);
+
+        logout.addActionListener(e -> {
+            frame.setVisible(false);
+            createLoginScreen();
+        });
 
         frame.setVisible(true);
     }

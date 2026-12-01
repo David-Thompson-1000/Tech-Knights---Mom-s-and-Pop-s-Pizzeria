@@ -113,6 +113,7 @@ class CheckoutPage extends JFrame {
     }
 
     private JPanel customerColumn() {
+        setLayout(null);
         JPanel right = new JPanel();
         right.setBackground(Color.WHITE);
         right.setBorder(new EmptyBorder(20,18,18,18));
@@ -133,6 +134,8 @@ class CheckoutPage extends JFrame {
         accountInfo.setLayout(new BoxLayout(accountInfo, BoxLayout.Y_AXIS));
 
         JButton manual = link("Enter customer Information manually?");
+        manual.setLayout(null);
+        manual.setBounds(500,500,100,100);
         manual.addActionListener(e -> {
             customerPage.clearForm(); showPage("customer");
         });
@@ -321,11 +324,12 @@ class CheckoutPage extends JFrame {
     }
     //this part is just hard coded for the pages to run it still needs to be connected with yalls part.
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
+
+       /* SwingUtilities.invokeLater(() -> {
             Order order = new Order("now");
-            Pizza pizza = new Pizza(0, "Large Cheese Pizza", 14.99f, 14, "Tomato", "Regular");
+            Pizza pizza = new Pizza("Large Cheese Pizza", 14.99f, "Medium", "Tomato", "Regular");
             order.add_item(pizza);
             CheckoutPage.launch(order);
-        });
+        });*/
     }
 }
