@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 public class Order {
-    private int orderCounter = 0;
+    private int orderCounter = 1;
     public int order_id;
     public String date;
     public ArrayList<Menu_Item> items;
@@ -12,6 +12,7 @@ public class Order {
         this.items = new ArrayList<>();
     }
 
+
     public void add_item(Menu_Item item) {
         items.add(item);
     }
@@ -20,8 +21,8 @@ public class Order {
         items.remove(item);
     }
 
-    public float total_cost() {
-        float total = 0.0f;
+    public double total_cost() {
+        double total = 0.0f;
         for (Menu_Item item : items) {
 
             total += item.price;

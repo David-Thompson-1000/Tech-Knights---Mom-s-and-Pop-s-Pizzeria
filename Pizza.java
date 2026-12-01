@@ -2,11 +2,11 @@ import java.util.ArrayList;
 
 public class Pizza extends Menu_Item{
     public ArrayList<Topping> toppings;
-    public int size;
+    public String size;
     public String sauce_type;
     public String crust_type;
 
-    public Pizza(int id, String name, float price, int size, String sauce, String crust) {
+    public Pizza(String name, double price, String size, String sauce, String crust) {
         this.menu_item_id = idCounter++;
         this.menu_item_name = name;
         this.price = price;
