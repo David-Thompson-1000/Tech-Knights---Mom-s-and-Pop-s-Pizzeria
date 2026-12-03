@@ -1,14 +1,13 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 
 
-public class Main {
+public class Main{
 
     public static String tempPizzaCrust = "";
     public static String tempPizzaSize = "";
@@ -20,26 +19,26 @@ public class Main {
         Menu masterMenu = new Menu();
 
         // Drinks
-        masterMenu.add_item(new Drink("Coke", 2.49, "Small"));
-        masterMenu.add_item(new Drink("Fanta", 2.49, "Small"));
-        masterMenu.add_item(new Drink("Sprite", 2.49, "Small"));
+        masterMenu.add_item(new Drink("Coke", 2.49f, "Small"));
+        masterMenu.add_item(new Drink("Fanta", 2.49f, "Small"));
+        masterMenu.add_item(new Drink("Sprite", 2.49f, "Small"));
 
-        masterMenu.add_item(new Drink("Coke", 3.49, "medium"));
-        masterMenu.add_item(new Drink("Fanta", 3.49, "medium"));
-        masterMenu.add_item(new Drink("Sprite", 3.49, "medium"));
+        masterMenu.add_item(new Drink("Coke", 3.49f, "medium"));
+        masterMenu.add_item(new Drink("Fanta", 3.49f, "medium"));
+        masterMenu.add_item(new Drink("Sprite", 3.49f, "medium"));
 
-        masterMenu.add_item(new Drink("Coke", 4.49, "Large"));
-        masterMenu.add_item(new Drink("Fanta", 4.49, "Large"));
-        masterMenu.add_item(new Drink("Sprite", 4.49, "Large"));
+        masterMenu.add_item(new Drink("Coke", 4.49f, "Large"));
+        masterMenu.add_item(new Drink("Fanta", 4.49f, "Large"));
+        masterMenu.add_item(new Drink("Sprite", 4.49f, "Large"));
 
         // Desserts
-        masterMenu.add_item(new Side("Chocolate Chunk Cookie", 2.99));
-        masterMenu.add_item(new Side("Cinnamon Roll", 3.49));
-        masterMenu.add_item(new Side("Molten Lava Cake", 4.99));
+        masterMenu.add_item(new Side("Chocolate Chunk Cookie", 2.99f));
+        masterMenu.add_item(new Side("Cinnamon Roll", 3.49f));
+        masterMenu.add_item(new Side("Molten Lava Cake", 4.99f));
 
         // Preset Pizzas
-        masterMenu.add_item(new Pizza("Cheese Pizza", 9.99, "medium", "Marinara", "Regular"));
-        masterMenu.add_item(new Pizza("Pepperoni Pizza", 11.99, "medium", "Marinara", "Regular"));
+        masterMenu.add_item(new Pizza("Cheese Pizza", 9.99F, "medium", "Marinara", "Regular"));
+        masterMenu.add_item(new Pizza("Pepperoni Pizza", 11.99f, "medium", "Marinara", "Regular"));
 
         // Toppings pool
         masterMenu.add_item(new Topping("Cheese", "Cheese", 0.0f));
@@ -60,7 +59,7 @@ public class Main {
     }
 
     //making the login screen (dante should be overwriting this)
-    private static void createLoginScreen() {
+    public static void createLoginScreen() {
         JFrame frame = new JFrame("Mom and Pops Pizza Palace - Login");
         frame.setSize(400, 250);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -117,7 +116,10 @@ public class Main {
         frame.setVisible(true);
     }
 
-    private static void openMenuScreen(JFrame oldFrame) {
+    public static void openMenuScreen(JFrame oldFrame) {
+
+        final boolean[] isEditMode = {false};
+
         oldFrame.dispose();
 
         LocalDate currentDate = LocalDate.now();
@@ -140,21 +142,26 @@ public class Main {
         topNav.setOpaque(false);
         JButton orderTabButton = new JButton("Order");
         JButton actionsTabButton = new JButton("Actions");
+        JButton deleteItem = new JButton("Delete");
         topNav.add(orderTabButton);
         topNav.add(actionsTabButton);
+        topNav.add(deleteItem).setVisible(false);
         leftPanel.add(topNav, BorderLayout.NORTH);
+
+
 
         DefaultListModel<String> orderListModel = new DefaultListModel<>();
         JList<String> orderList = new JList<>(orderListModel);
         JScrollPane orderScrollPane = new JScrollPane(orderList);
         leftPanel.add(orderScrollPane, BorderLayout.CENTER);
+        ArrayList<Menu_Item> itemsInRow = new ArrayList<>();
 
         JButton checkoutBtn = createStyledButton("Checkout", new Color(40, 16, 200));
         leftPanel.add(checkoutBtn, BorderLayout.SOUTH);
 
         checkoutBtn.addActionListener(e -> {
             frame.setVisible(false);
-            CheckoutPage.launch(currentOrder, frame);
+            CheckoutPage.launch(currentOrder);
         });
 
 
@@ -200,9 +207,9 @@ public class Main {
         mainGridPanel.add(lava);
 
         // DRINK SIZES SUB-MENU
-        JPanel cokeSubMenu = createDrinkSizePanel("Coke", drinkColor, cardLayout, cardContainer, currentOrder, orderListModel);
-        JPanel fantaSubMenu = createDrinkSizePanel("Fanta", drinkColor, cardLayout, cardContainer, currentOrder, orderListModel);
-        JPanel spriteSubMenu = createDrinkSizePanel("Sprite", drinkColor, cardLayout, cardContainer, currentOrder, orderListModel);
+        JPanel cokeSubMenu = createDrinkSizePanel("Coke", drinkColor, cardLayout, cardContainer, currentOrder, orderListModel, itemsInRow);
+        JPanel fantaSubMenu = createDrinkSizePanel("Fanta", drinkColor, cardLayout, cardContainer, currentOrder, orderListModel, itemsInRow);
+        JPanel spriteSubMenu = createDrinkSizePanel("Sprite", drinkColor, cardLayout, cardContainer, currentOrder, orderListModel, itemsInRow);
 
         cardContainer.add(cokeSubMenu, "COKE_SUB");
         cardContainer.add(fantaSubMenu, "FANTA_SUB");
@@ -229,9 +236,38 @@ public class Main {
         JButton regularCrust = createStyledButton("Regular Crust", pizzaColor);
         JButton thickCrust = createStyledButton("Thick Crust", pizzaColor);
 
-        thinCrust.addActionListener(e -> { tempPizzaCrust = "Thin Crust"; cardLayout.show(cardContainer, "PIZZA_SIZE"); });
-        regularCrust.addActionListener(e -> { tempPizzaCrust = "Regular Crust"; cardLayout.show(cardContainer, "PIZZA_SIZE"); });
-        thickCrust.addActionListener(e -> { tempPizzaCrust = "Thick Crust"; cardLayout.show(cardContainer, "PIZZA_SIZE"); });
+        thinCrust.addActionListener(e -> {
+
+            if (!isEditMode[0]) {
+                tempPizzaCrust = "Thin Crust"; cardLayout.show(cardContainer, "PIZZA_SIZE");
+            } else {
+                tempPizzaCrust = null;
+                tempPizzaCrust = "Thin Crust"; cardLayout.show(cardContainer, "PIZZA_SIZE");
+            }
+
+
+        });
+        regularCrust.addActionListener(e -> {
+
+            if(!isEditMode[0]){
+                tempPizzaCrust = "Regular Crust"; cardLayout.show(cardContainer, "PIZZA_SIZE");
+            } else {
+                tempPizzaCrust = null;
+                tempPizzaCrust = "Regular Crust"; cardLayout.show(cardContainer, "PIZZA_SIZE");
+            }
+
+
+        });
+        thickCrust.addActionListener(e -> {
+
+            if(!isEditMode[0]){
+                tempPizzaCrust = "Thick Crust"; cardLayout.show(cardContainer, "PIZZA_SIZE");
+            } else {
+                tempPizzaCrust = null;
+                tempPizzaCrust = "Thick Crust"; cardLayout.show(cardContainer, "PIZZA_SIZE");
+            }
+
+        });
 
         crustGrid.add(thinCrust); crustGrid.add(regularCrust); crustGrid.add(thickCrust);
         crustMenu.add(crustGrid, BorderLayout.CENTER);
@@ -253,9 +289,29 @@ public class Main {
         JButton sizeMed = createStyledButton("Medium", pizzaColor);
         JButton sizeLarge = createStyledButton("Large", pizzaColor);
 
-        sizeSmall.addActionListener(e -> { tempPizzaSize = "Small"; cardLayout.show(cardContainer, "PIZZA_SAUCE"); });
-        sizeMed.addActionListener(e -> { tempPizzaSize = "Medium"; cardLayout.show(cardContainer, "PIZZA_SAUCE"); });
-        sizeLarge.addActionListener(e -> { tempPizzaSize = "Large"; cardLayout.show(cardContainer, "PIZZA_SAUCE"); });
+        sizeSmall.addActionListener(e -> {
+
+            tempPizzaSize = "Small"; cardLayout.show(cardContainer, "PIZZA_SAUCE");
+
+        });
+        sizeMed.addActionListener(e -> {
+
+            if(!isEditMode[0]){
+                tempPizzaSize = "Medium"; cardLayout.show(cardContainer, "PIZZA_SAUCE");
+            } else {
+                tempPizzaSize = null;
+                tempPizzaSize = "Medium"; cardLayout.show(cardContainer, "PIZZA_SAUCE");
+            }
+
+        });
+        sizeLarge.addActionListener(e -> {
+            if(!isEditMode[0]) {
+                tempPizzaSize = "Large"; cardLayout.show(cardContainer, "PIZZA_SAUCE");
+            } else {
+                tempPizzaSize = null;
+                tempPizzaSize = "Large"; cardLayout.show(cardContainer, "PIZZA_SAUCE");
+            }
+        });
 
         sizeGrid.add(sizeSmall); sizeGrid.add(sizeMed); sizeGrid.add(sizeLarge);
         sizeMenu.add(sizeGrid, BorderLayout.CENTER);
@@ -344,18 +400,25 @@ public class Main {
             double finalPrice = basePrice + toppingsTotal;
             finalPrice = Math.round(finalPrice * 100.0) / 100.0;
 
-            customPizza = new Pizza("Custom BYO Pizza", finalPrice, tempPizzaSize, tempPizzaSauce, tempPizzaCrust);
+            if(!isEditMode[0]) {
 
-            for(Topping t : tempToppings) {
-                customPizza.add_topping(t);
-            }
+                customPizza = new Pizza("Custom BYO Pizza", (float) finalPrice, tempPizzaSize, tempPizzaSauce, tempPizzaCrust);
 
-            currentOrder.add_item(customPizza);
-            orderListModel.addElement(customPizza.menu_item_name + " - $" + customPizza.price);
-            orderListModel.addElement("   • " + tempPizzaSize + " | " + tempPizzaCrust + " | " + tempPizzaSauce);
+                for (Topping t : tempToppings) {
+                    customPizza.add_topping(t);
+                }
 
-            for(Topping t : tempToppings) {
-                orderListModel.addElement("     " + t.topping_name);
+
+                currentOrder.add_item(customPizza);
+                orderListModel.addElement(customPizza.menu_item_name + " - $" + customPizza.price);
+                itemsInRow.add(customPizza);
+                orderListModel.addElement("   • " + tempPizzaSize + " | " + tempPizzaCrust + " | " + tempPizzaSauce);
+                itemsInRow.add(customPizza);
+
+                for (Topping t : tempToppings) {
+                    orderListModel.addElement("     " + t.topping_name);
+                    itemsInRow.add(customPizza);
+                }
             }
 
             cardLayout.show(cardContainer, "MAIN");
@@ -380,47 +443,127 @@ public class Main {
         });
 
         cheesePizza.addActionListener(e -> {
-            Pizza p = new Pizza("Cheese Pizza", 9.99, "medium", "Marinara", "Regular");
+            Pizza p = new Pizza("Cheese Pizza", 9.99F, "medium", "Marinara", "Regular");
             currentOrder.add_item(p);
             orderListModel.addElement(p.menu_item_name + " - $" + p.price);
+            itemsInRow.add(p);
         });
 
         pepperoni.addActionListener(e -> {
-            Pizza p = new Pizza("Pepperoni Pizza", 11.99, "medium", "Marinara", "Regular");
+            Pizza p = new Pizza("Pepperoni Pizza", 11.99F, "medium", "Marinara", "Regular");
             currentOrder.add_item(p);
             orderListModel.addElement(p.menu_item_name + " - $" + p.price);
+            itemsInRow.add(p);
         });
 
         cookie.addActionListener(e -> {
-            Side s = new Side("Chocolate Chunk Cookie", 2.99);
+            Side s = new Side("Chocolate Chunk Cookie", 2.99f);
             currentOrder.add_item(s);
             orderListModel.addElement(s.menu_item_name + " - $" + s.price);
+            itemsInRow.add(s);
         });
 
         cinnamon.addActionListener(e -> {
-            Side s = new Side("Cinnamon Roll", 3.49);
+            Side s = new Side("Cinnamon Roll", 3.49f);
             currentOrder.add_item(s);
             orderListModel.addElement(s.menu_item_name + " - $" + s.price);
+            itemsInRow.add(s);
         });
 
         lava.addActionListener(e -> {
-            Side s = new Side("Molten Lava Cake", 4.99);
+            Side s = new Side("Molten Lava Cake", 4.99f);
             currentOrder.add_item(s);
             orderListModel.addElement(s.menu_item_name + " - $" + s.price);
+            itemsInRow.add(s);
         });
 
         JPanel bottomBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 10));
         bottomBar.setBackground(new Color(230, 230, 230));
         JButton logout = new JButton("Log out");
         bottomBar.add(logout);
-        bottomBar.add(new JButton("User"));
+        JButton user = new JButton("User");
+        bottomBar.add(user);
         bottomBar.add(new JButton("Menu"));
-        bottomBar.add(new JButton("More"));
         frame.add(bottomBar, BorderLayout.SOUTH);
 
         logout.addActionListener(e -> {
             frame.setVisible(false);
             createLoginScreen();
+        });
+
+        user.addActionListener(e ->{
+            frame.setVisible(false);
+            EmployeeLookUp testZone = new EmployeeLookUp();
+        });
+
+        actionsTabButton.addActionListener(e -> {
+
+            isEditMode[0] = !isEditMode[0]; //literally the only way that this worked for some reason. Needs to be final, is a pain to make final.
+
+            if (isEditMode[0]) {
+
+                actionsTabButton.setText("Done");
+                deleteItem.setVisible(true);
+
+            } else {
+
+                actionsTabButton.setText("Actions");
+                deleteItem.setVisible(false);
+
+            }
+
+        });
+
+        orderList.addMouseListener(new MouseAdapter() { //click on the item to mark it as the one that we are interacting with.
+            @Override
+            public void mouseClicked(MouseEvent e) {
+
+                if (!isEditMode[0]) {
+                    return;
+                }
+
+                int selectedIndex = orderList.locationToIndex(e.getPoint());
+                /*
+                if (selectedIndex >= 0) {
+                    String selectedItem = orderListModel.getElementAt(selectedIndex);
+
+                    if(selectedItem.contains("Coke")){
+                        cardLayout.show(cardContainer, "COKE_SUB");
+                    } else
+                    if(selectedItem.contains("Fanta")){
+                        cardLayout.show(cardContainer, "FANTA_SUB");
+                    } else
+                    if(selectedItem.contains("Sprite")){
+                        cardLayout.show(cardContainer, "SPRITE_SUB");
+                    } else
+                    if(selectedItem.contains("BYO")) {
+                        cardLayout.show(cardContainer,"PIZZA_CRUST");
+
+                    }
+
+                }*/
+            }
+        });
+
+        deleteItem.addActionListener(e -> { //delete the item button
+
+            int selectedIndex = orderList.getSelectedIndex(); //grab the item
+
+            if (selectedIndex == -1) { //if it ain't there, it ain't there. Don't bother
+                return;
+            }
+
+            Menu_Item selectedItem = itemsInRow.get(selectedIndex); //get the item in its other branch
+
+            currentOrder.remove_item(selectedItem); //get rid of it.
+
+            for (int i = itemsInRow.size() - 1; i >= 0; i--) { //this is here for BYO which has multiple rows, making sure they all get deleted.
+
+                if (itemsInRow.get(i) == selectedItem) {
+                    itemsInRow.remove(i);
+                    orderListModel.remove(i);
+                }
+            }
         });
 
         frame.setVisible(true);
@@ -465,8 +608,8 @@ public class Main {
         return panel;
     }
 
-    //making the size panel so i dont have to keep doing ti
-    private static JPanel createDrinkSizePanel(String drinkName, Color color, CardLayout cardLayout, JPanel container, Order order, DefaultListModel<String> model) {
+    //making the size panel so I don't have to keep doing ti
+    private static JPanel createDrinkSizePanel(String drinkName, Color color, CardLayout cardLayout, JPanel container, Order order, DefaultListModel<String> model, ArrayList<Menu_Item> itemsInRow) {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(Color.WHITE);
 
@@ -485,21 +628,24 @@ public class Main {
         JButton large = createStyledButton("Large", color);
 
         small.addActionListener(e -> {
-            Drink d = new Drink(drinkName, 2.49, "Small");
+            Drink d = new Drink(drinkName, 2.49f, "Small");
             order.add_item(d);
             model.addElement(d.menu_item_name + " (Small) - $" + d.price);
+            itemsInRow.add(d);
             cardLayout.show(container, "MAIN");
         });
         med.addActionListener(e -> {
-            Drink d = new Drink(drinkName, 3.49, "medium");
+            Drink d = new Drink(drinkName, 3.49f, "medium");
             order.add_item(d);
             model.addElement(d.menu_item_name + " (medium) - $" + d.price);
+            itemsInRow.add(d);
             cardLayout.show(container, "MAIN");
         });
         large.addActionListener(e -> {
-            Drink d = new Drink(drinkName, 4.49, "Large");
+            Drink d = new Drink(drinkName, 4.49f, "Large");
             order.add_item(d);
             model.addElement(d.menu_item_name + " (Large) - $" + d.price);
+            itemsInRow.add(d);
             cardLayout.show(container, "MAIN");
         });
 
