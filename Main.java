@@ -154,7 +154,7 @@ public class Main {
 
         checkoutBtn.addActionListener(e -> {
             frame.setVisible(false);
-            CheckoutPage.launch(currentOrder);
+            CheckoutPage.launch(currentOrder, frame);
         });
 
 

@@ -14,6 +14,8 @@ class CheckoutPage extends JFrame {
     private final CardLayout cards = new CardLayout();
     private final JPanel pageHost = new JPanel(cards);
 
+    private JFrame menuScreen;
+
     private final JTextField phoneField = new JTextField();
     private final JLabel accountStatus = new JLabel(" ");
     private final JPanel accountInfo = new JPanel();
@@ -30,9 +32,14 @@ class CheckoutPage extends JFrame {
     private final CustomerPage customerPage;
     private final ReceiptPage receiptPage = new ReceiptPage();
 
-    public CheckoutPage(Order order) {
+    private final JButton cart = new JButton("Cart");
+    private final JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
+
+    //Build the whole page view of the checkout page.
+    public CheckoutPage(Order order, JFrame menuScreen) {
         if (order == null) throw new IllegalArgumentException("Order cannot be null.");
         this.order = order;
+        this.menuScreen = menuScreen;
         customerPage = new CustomerPage(this);
 
         setTitle("Mom and Pop's Pizzeria - Checkout");
@@ -50,12 +57,16 @@ class CheckoutPage extends JFrame {
         root.add(pageHost, BorderLayout.CENTER);
         root.add(footer(), BorderLayout.SOUTH);
         setContentPane(root);
+
+        backToMenu();
     }
 
-    public static void launch(Order order) {
-        SwingUtilities.invokeLater(() -> new CheckoutPage(order).setVisible(true));
+    //launches the entire checkout page.
+    public static void launch(Order order, JFrame menuScreen) {
+        SwingUtilities.invokeLater(() -> new CheckoutPage(order, menuScreen).setVisible(true));
     }
-
+    //takes the checkout column on the right side and the order column on the left side
+    //and puts them together.
     private JPanel buildCheckout() {
         JPanel whole = new JPanel(new GridLayout(1, 2));
         whole.setBackground(Color.WHITE);
@@ -64,6 +75,8 @@ class CheckoutPage extends JFrame {
         return whole;
     }
 
+    //sets up the order view on the left side of the checkout page
+    //and lets employee view what items customer has and checks them out.
     private JPanel orderColumn() {
         JPanel left = new JPanel(new BorderLayout());
         left.setBackground(Color.WHITE);
@@ -111,7 +124,8 @@ class CheckoutPage extends JFrame {
         left.add(bottom, BorderLayout.SOUTH);
         return left;
     }
-
+    //sets the customers side seen to the right of the checkout where
+    //employee searches, enters and pull up customers info.
     private JPanel customerColumn() {
         setLayout(null);
         JPanel right = new JPanel();
@@ -137,7 +151,8 @@ class CheckoutPage extends JFrame {
         manual.setLayout(null);
         manual.setBounds(500,500,100,100);
         manual.addActionListener(e -> {
-            customerPage.clearForm(); showPage("customer");
+            customerPage.clearForm();
+            showPage("customer");
         });
 
         selectedCustomer.setFont(new Font("Arial", Font.BOLD, 17));
@@ -170,6 +185,7 @@ class CheckoutPage extends JFrame {
         right.add(cardFields);
         return right;
     }
+    //adds a field where employee can enter customers card information.
     private void addCardField(String label, JTextField field) {
         JLabel caption = new JLabel(label);
         caption.setFont(new Font("Arial", Font.BOLD, 15));
@@ -178,6 +194,7 @@ class CheckoutPage extends JFrame {
         cardFields.add(field);
     }
 
+    //if customer pays with card, the card fields will show.
     private void updateCardVisibility() {
         boolean card = "Card".equalsIgnoreCase((String)payment.getSelectedItem());
         cardFields.setVisible(card);
@@ -186,7 +203,21 @@ class CheckoutPage extends JFrame {
         }
         revalidate(); repaint();
     }
+    //takes employee from in the checkout page and back to menu page with their items saved
+    public void backToMenu(){
+        top.setBorder(new EmptyBorder(0, 370, 0, 0));
+        top.add(cart);
 
+        add(top, BorderLayout.NORTH);
+
+        cart.addActionListener(e -> {
+            menuScreen.setVisible(true);
+            dispose();
+
+        });
+    }
+
+    //goes through every customer stored in the system to see if the phone number that was entered matches any of their accounts.
     private void lookupCustomer() {
         String digits = phoneField.getText().replaceAll("\\D", "");
         if (digits.isBlank()) {
@@ -217,18 +248,21 @@ class CheckoutPage extends JFrame {
                 accountInfo.add(choose);
                 select(found);
             }
-            accountInfo.revalidate(); accountInfo.repaint();
+            accountInfo.revalidate();
+            accountInfo.repaint();
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(this, "Enter a valid phone number.");
         }
     }
-
+    //displays user info
     private void accountLine(String label, String value) {
         JLabel line = new JLabel("<html><b>" + label + "</b>" + (value == null ? "" : value) + "</html>");
         line.setFont(new Font("Arial", Font.PLAIN, 16));
         accountInfo.add(line);
     }
 
+    //if employee enters a phone number, it will be compared to all customers phone to see if there
+    //is a match then selects the one that matches and autofills their information.
     private void select(Customer found) {
         customer = found;
         selectedCustomer.setText("Selected: " + found.getFullName());
@@ -241,23 +275,30 @@ class CheckoutPage extends JFrame {
         }
     }
 
+    //Activates when employee is taken to customerPage to enter in new customer data, takes values and stores them in an array.
     void customerEntered(Customer newCustomer, String payType, String number, String exp, String security, String postal, String signed) {
         customer = newCustomer;
         phoneField.setText(String.valueOf(newCustomer.getPhone_number()));
         selectedCustomer.setText("Selected: " + newCustomer.getFullName());
         payment.setSelectedItem(payType);
-        cardNumber.setText(number); expiry.setText(exp); cvv.setText(security);
-        zip.setText(postal); signature.setText(signed);
+        cardNumber.setText(number);
+        expiry.setText(exp);
+        cvv.setText(security);
+        zip.setText(postal);
+        signature.setText(signed);
         accountStatus.setText("Customer information entered");
         accountInfo.removeAll();
         accountInfo.add(new JLabel(newCustomer.getFullName()));
-        accountInfo.revalidate(); accountInfo.repaint();
+        accountInfo.revalidate();
+        accountInfo.repaint();
         showPage("checkout");
     }
+    //activates when back-button is clicked in the customerPage.
     void cancelCustomerEntry(){
         showPage("checkout");
     }
 
+    //Activates when employee clicks place order and while neither customer or their order is null.
     private void completePayment() {
         if (customer == null) {
             JOptionPane.showMessageDialog(this, "Find or enter a customer first.");
@@ -286,10 +327,13 @@ class CheckoutPage extends JFrame {
         }
     }
 
+    //method to switch between pages
     private void showPage(String name) {
+        top.setVisible(!name.equalsIgnoreCase("receipt"));
         cards.show(pageHost, name);
     }
 
+    //shows the icons in the bottom of the page
     private JPanel footer() {
         JPanel bar = new JPanel(new GridLayout(1,4));
         bar.setBackground(Color.WHITE);
@@ -304,10 +348,12 @@ class CheckoutPage extends JFrame {
         return bar;
     }
 
+    //Formats the money text to the dollar amount: $2 -> $2.00
     private static String money(double amount){
         return String.format("$%.2f", amount);
     }
 
+    //attaches a hyperlink to the text that is selected.
     static JButton link(String text) {
         JButton b = new JButton("<html><u>" + text + "</u></html>");
         b.setFont(new Font("Arial", Font.PLAIN, 16));
@@ -317,19 +363,11 @@ class CheckoutPage extends JFrame {
         return b;
     }
 
+    //adds a background to any text selected
     static void style(JButton b, Color bg, Color fg) {
         b.setFont(new Font("Arial", Font.PLAIN, 19));
         b.setBackground(bg); b.setForeground(fg); b.setOpaque(true);
         b.setFocusPainted(false); b.setBorder(new EmptyBorder(20,20,20,20));
     }
-    //this part is just hard coded for the pages to run it still needs to be connected with yalls part.
-    public static void main(String[] args) {
 
-       /* SwingUtilities.invokeLater(() -> {
-            Order order = new Order("now");
-            Pizza pizza = new Pizza("Large Cheese Pizza", 14.99f, "Medium", "Tomato", "Regular");
-            order.add_item(pizza);
-            CheckoutPage.launch(order);
-        });*/
-    }
 }
