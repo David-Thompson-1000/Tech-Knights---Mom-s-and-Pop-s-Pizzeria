@@ -19,8 +19,8 @@ public class EmployeeLookUp extends JFrame {
 
     public EmployeeLookUp() {
 
-        Employee testEmployee = new Employee("TestName", "admin", "password123", 1);
-        Employee testTwo = new Employee("Test2","admin2","password2",2);
+        Employee testEmployee = new Employee();
+        Employee testTwo = new Employee();
         employeeList.add(testEmployee);
         employeeList.add(testTwo);
         setTitle("Mom and Pop's Pizzeria - Employee Profile");

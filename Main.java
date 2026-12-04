@@ -148,8 +148,6 @@ public class Main{
         topNav.add(deleteItem).setVisible(false);
         leftPanel.add(topNav, BorderLayout.NORTH);
 
-
-
         DefaultListModel<String> orderListModel = new DefaultListModel<>();
         JList<String> orderList = new JList<>(orderListModel);
         JScrollPane orderScrollPane = new JScrollPane(orderList);
@@ -161,7 +159,7 @@ public class Main{
 
         checkoutBtn.addActionListener(e -> {
             frame.setVisible(false);
-            CheckoutPage.launch(currentOrder);
+            CheckoutPage.launch(currentOrder, frame);
         });
 
 
@@ -410,7 +408,7 @@ public class Main{
 
 
                 currentOrder.add_item(customPizza);
-                orderListModel.addElement(customPizza.menu_item_name + " - $" + customPizza.price);
+                orderListModel.addElement(customPizza.menu_item_name + " - $" + String.format("%.2f", customPizza.price));
                 itemsInRow.add(customPizza);
                 orderListModel.addElement("   • " + tempPizzaSize + " | " + tempPizzaCrust + " | " + tempPizzaSauce);
                 itemsInRow.add(customPizza);
@@ -445,35 +443,35 @@ public class Main{
         cheesePizza.addActionListener(e -> {
             Pizza p = new Pizza("Cheese Pizza", 9.99F, "medium", "Marinara", "Regular");
             currentOrder.add_item(p);
-            orderListModel.addElement(p.menu_item_name + " - $" + p.price);
+            orderListModel.addElement(p.menu_item_name + " - $" + String.format("%.2f", p.price));
             itemsInRow.add(p);
         });
 
         pepperoni.addActionListener(e -> {
             Pizza p = new Pizza("Pepperoni Pizza", 11.99F, "medium", "Marinara", "Regular");
             currentOrder.add_item(p);
-            orderListModel.addElement(p.menu_item_name + " - $" + p.price);
+            orderListModel.addElement(p.menu_item_name + " - $" + String.format("%.2f", p.price));
             itemsInRow.add(p);
         });
 
         cookie.addActionListener(e -> {
             Side s = new Side("Chocolate Chunk Cookie", 2.99f);
             currentOrder.add_item(s);
-            orderListModel.addElement(s.menu_item_name + " - $" + s.price);
+            orderListModel.addElement(s.menu_item_name + " - $" + String.format("%.2f", s.price));
             itemsInRow.add(s);
         });
 
         cinnamon.addActionListener(e -> {
             Side s = new Side("Cinnamon Roll", 3.49f);
             currentOrder.add_item(s);
-            orderListModel.addElement(s.menu_item_name + " - $" + s.price);
+            orderListModel.addElement(s.menu_item_name + " - $" + String.format("%.2f", s.price));
             itemsInRow.add(s);
         });
 
         lava.addActionListener(e -> {
             Side s = new Side("Molten Lava Cake", 4.99f);
             currentOrder.add_item(s);
-            orderListModel.addElement(s.menu_item_name + " - $" + s.price);
+            orderListModel.addElement(s.menu_item_name + " - $" + String.format("%.2f", s.price));
             itemsInRow.add(s);
         });
 
@@ -630,21 +628,21 @@ public class Main{
         small.addActionListener(e -> {
             Drink d = new Drink(drinkName, 2.49f, "Small");
             order.add_item(d);
-            model.addElement(d.menu_item_name + " (Small) - $" + d.price);
+            model.addElement(d.menu_item_name + " (Small) - $" + String.format("%.2f", d.price));
             itemsInRow.add(d);
             cardLayout.show(container, "MAIN");
         });
         med.addActionListener(e -> {
             Drink d = new Drink(drinkName, 3.49f, "medium");
             order.add_item(d);
-            model.addElement(d.menu_item_name + " (medium) - $" + d.price);
+            model.addElement(d.menu_item_name + " (medium) - $" + String.format("%.2f", d.price));
             itemsInRow.add(d);
             cardLayout.show(container, "MAIN");
         });
         large.addActionListener(e -> {
             Drink d = new Drink(drinkName, 4.49f, "Large");
             order.add_item(d);
-            model.addElement(d.menu_item_name + " (Large) - $" + d.price);
+            model.addElement(d.menu_item_name + " (Large) - $" + String.format("%.2f", d.price));
             itemsInRow.add(d);
             cardLayout.show(container, "MAIN");
         });

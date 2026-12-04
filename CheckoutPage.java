@@ -335,17 +335,37 @@ class CheckoutPage extends JFrame {
 
     //shows the icons in the bottom of the page
     private JPanel footer() {
-        JPanel bar = new JPanel(new GridLayout(1,4));
-        bar.setBackground(Color.WHITE);
-        bar.setBorder(new MatteBorder(1,0,0,0,new Color(220,220,220)));
-        bar.setPreferredSize(new Dimension(0,72));
-        for (String s : new String[]{"⇥  log out","♙  User","▤  Menu","☷  More"}) {
-            JLabel label = new JLabel(s, SwingConstants.CENTER);
-            label.setForeground(new Color(165,165,165));
-            label.setFont(new Font("Arial", Font.PLAIN, 17));
-            bar.add(label);
-        }
-        return bar;
+//        JPanel bar = new JPanel(new GridLayout(1,4));
+//        bar.setBackground(Color.WHITE);
+//        bar.setBorder(new MatteBorder(1,0,0,0,new Color(220,220,220)));
+//        bar.setPreferredSize(new Dimension(0,72));
+//        for (String s : new String[]{"⇥  log out","♙  User","▤  Menu","☷  More"}) {
+//            JLabel label = new JLabel(s, SwingConstants.CENTER);
+//            label.setForeground(new Color(165,165,165));
+//            label.setFont(new Font("Arial", Font.PLAIN, 17));
+//            bar.add(label);
+//        }
+//        return bar;
+        JPanel bottomBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 10));
+        bottomBar.setBackground(new Color(230, 230, 230));
+        JButton logout = new JButton("Log out");
+        bottomBar.add(logout);
+        JButton user = new JButton("User");
+        bottomBar.add(user);
+        bottomBar.add(new JButton("Menu"));
+
+        add(bottomBar, BorderLayout.SOUTH);
+
+        logout.addActionListener(e -> {
+            setVisible(false);
+            Main.createLoginScreen();
+        });
+
+        user.addActionListener(e ->{
+            setVisible(false);
+            EmployeeLookUp testZone = new EmployeeLookUp();
+        });
+        return bottomBar;
     }
 
     //Formats the money text to the dollar amount: $2 -> $2.00
