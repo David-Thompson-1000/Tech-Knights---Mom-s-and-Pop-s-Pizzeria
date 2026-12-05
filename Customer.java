@@ -9,6 +9,10 @@ public class Customer {
 
     private static ArrayList<Customer> customers = new ArrayList<>();
 
+    public Customer(){
+
+    }
+
     public Customer(long phone_number, String firstName, String lastName, String address){
         this(phone_number, firstName, lastName, address, null);
     }

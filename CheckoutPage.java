@@ -352,7 +352,8 @@ class CheckoutPage extends JFrame {
         bottomBar.add(logout);
         JButton user = new JButton("User");
         bottomBar.add(user);
-        bottomBar.add(new JButton("Menu"));
+        JButton menu = new JButton("Menu");
+        bottomBar.add(menu);
 
         add(bottomBar, BorderLayout.SOUTH);
 
@@ -364,6 +365,11 @@ class CheckoutPage extends JFrame {
         user.addActionListener(e ->{
             setVisible(false);
             EmployeeLookUp testZone = new EmployeeLookUp();
+        });
+
+        menu.addActionListener(e -> {
+            setVisible(false);
+            Main.openMenuScreen(new EmployeeLookUp());
         });
         return bottomBar;
     }

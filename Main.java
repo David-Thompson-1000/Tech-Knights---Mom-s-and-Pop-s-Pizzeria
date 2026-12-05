@@ -176,30 +176,30 @@ public class Main{
         mainGridPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         mainGridPanel.setBackground(Color.WHITE);
 
-        JButton allPizzas = createStyledButton("All Pizzas", pizzaColor);
+        //JButton allPizzas = createStyledButton("All Pizzas", pizzaColor);
         JButton byoPizza = createStyledButton("BYO pizza", pizzaColor);
-        JButton cheesePizza = createStyledButton("Cheese Pizza", pizzaColor);
-        JButton pepperoni = createStyledButton("Pepperoni", pizzaColor);
+        JButton cheesePizza = createStyledButton("Cheese Pizza - $9.99", pizzaColor, "src/Cheese.png.jpg");
+        JButton pepperoni = createStyledButton("Pepperoni - $11.99", pizzaColor, "src/pepperoni.png");
 
-        JButton allDrinks = createStyledButton("All Drinks", drinkColor);
-        JButton coke = createStyledButton("Coke", drinkColor);
-        JButton fanta = createStyledButton("Fanta", drinkColor);
-        JButton sprite = createStyledButton("Sprite", drinkColor);
+        //JButton allDrinks = createStyledButton("All Drinks", drinkColor);
+        JButton coke = createStyledButton("Coke", drinkColor, "src/Coke.png");
+        JButton fanta = createStyledButton("Fanta", drinkColor, "src/fanta.png");
+        JButton sprite = createStyledButton("Sprite", drinkColor, "src/sprite.png");
 
-        JButton allDesserts = createStyledButton("All Desserts", dessertColor);
-        JButton cookie = createStyledButton("Chocolate Chunk Cookie", dessertColor);
-        JButton cinnamon = createStyledButton("Cinnamon Roll", dessertColor);
-        JButton lava = createStyledButton("Molten Lava Cake", dessertColor);
+        //JButton allDesserts = createStyledButton("All Desserts", dessertColor);
+        JButton cookie = createStyledButton("Chocolate Chunk Cookie - $2.99", dessertColor, "src/C_C_Cookie.png");
+        JButton cinnamon = createStyledButton("Cinnamon Roll - $3.49", dessertColor, "src/Cinnamon_Roll.png");
+        JButton lava = createStyledButton("Molten Lava Cake - $4.99", dessertColor, "src/molten.png");
 
-        mainGridPanel.add(allPizzas);
+        //mainGridPanel.add(allPizzas);
         mainGridPanel.add(byoPizza);
         mainGridPanel.add(cheesePizza);
         mainGridPanel.add(pepperoni);
-        mainGridPanel.add(allDrinks);
+        //mainGridPanel.add(allDrinks);
         mainGridPanel.add(coke);
         mainGridPanel.add(fanta);
         mainGridPanel.add(sprite);
-        mainGridPanel.add(allDesserts);
+        //mainGridPanel.add(allDesserts);
         mainGridPanel.add(cookie);
         mainGridPanel.add(cinnamon);
         mainGridPanel.add(lava);
@@ -283,9 +283,9 @@ public class Main{
         sizeGrid.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
         sizeGrid.setBackground(Color.WHITE);
 
-        JButton sizeSmall = createStyledButton("Small", pizzaColor);
-        JButton sizeMed = createStyledButton("Medium", pizzaColor);
-        JButton sizeLarge = createStyledButton("Large", pizzaColor);
+        JButton sizeSmall = createStyledButton("Small - $10.99", pizzaColor);
+        JButton sizeMed = createStyledButton("Medium - $12.99", pizzaColor);
+        JButton sizeLarge = createStyledButton("Large - $14.99", pizzaColor);
 
         sizeSmall.addActionListener(e -> {
 
@@ -350,15 +350,15 @@ public class Main{
         toppingsGrid.setBackground(Color.WHITE);
 
         JButton t1 = createStyledButton("Cheese", pizzaColor);
-        JButton t2 = createStyledButton("Onion", pizzaColor);
-        JButton t3 = createStyledButton("Jalapeno", pizzaColor);
-        JButton t4 = createStyledButton("Olives", pizzaColor);
-        JButton t5 = createStyledButton("Mushrooms", pizzaColor);
-        JButton t6 = createStyledButton("Pepperoni", pizzaColor);
-        JButton t7 = createStyledButton("Italian Sausage", pizzaColor);
-        JButton t8 = createStyledButton("Bacon", pizzaColor);
-        JButton t9 = createStyledButton("Beef", pizzaColor);
-        JButton t10 = createStyledButton("Premium Chicken", pizzaColor);
+        JButton t2 = createStyledButton("Onion - $0.75", pizzaColor);
+        JButton t3 = createStyledButton("Jalapeno - $0.75", pizzaColor);
+        JButton t4 = createStyledButton("Olives - $0.75", pizzaColor);
+        JButton t5 = createStyledButton("Mushrooms - $0.75", pizzaColor);
+        JButton t6 = createStyledButton("Pepperoni - $1.25", pizzaColor);
+        JButton t7 = createStyledButton("Italian Sausage - $1.25", pizzaColor);
+        JButton t8 = createStyledButton("Bacon - $1.25", pizzaColor);
+        JButton t9 = createStyledButton("Beef - $1.25", pizzaColor);
+        JButton t10 = createStyledButton("Premium Chicken - $1.50", pizzaColor);
 
         tempToppings.clear();
         t1.addActionListener(e -> tempToppings.add(new Topping("Cheese", "Cheese", 0.0f)));
@@ -436,6 +436,9 @@ public class Main{
         frame.add(cardContainer, BorderLayout.CENTER);
 
         byoPizza.addActionListener(e -> {
+            isEditMode[0] = false;              // Turning off edit mode
+            actionsTabButton.setText("Actions");//resetting action button
+            deleteItem.setVisible(false);
             tempToppings.clear();
             cardLayout.show(cardContainer, "PIZZA_CRUST");
         });
@@ -579,6 +582,28 @@ public class Main{
         return button;
     }
 
+    //same method as the other but this one includes images.
+    private static JButton createStyledButton(String text, Color bg, String imagePath) {
+        JButton button = new JButton();
+        button.setText("<html><center>" + text + "</center></html>");
+
+        if (imagePath != null && !imagePath.isEmpty()) {
+            ImageIcon icon = new ImageIcon(imagePath);
+            Image scaledImg = icon.getImage().getScaledInstance(80, 80, Image.SCALE_SMOOTH);
+            button.setIcon(new ImageIcon(scaledImg));
+            button.setHorizontalTextPosition(SwingConstants.CENTER);
+            button.setVerticalTextPosition(SwingConstants.BOTTOM);
+        }
+
+        button.setBackground(bg);
+        button.setForeground(Color.WHITE);
+        button.setFont(new Font("Arial", Font.BOLD, 12));
+        button.setFocusPainted(false);
+        button.setOpaque(true);
+        button.setBorderPainted(false);
+        return button;
+    }
+
     //method for making that smaller menu for items that need it
     private static JPanel createSubMenu(String title, Color btnColor, CardLayout cardLayout, JPanel container, String backTarget, String[] options, java.util.function.Consumer<String> onSelect) {
         JPanel panel = new JPanel(new BorderLayout());
@@ -621,9 +646,9 @@ public class Main{
         grid.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
         grid.setBackground(Color.WHITE);
 
-        JButton small = createStyledButton("Small", color);
-        JButton med = createStyledButton("medium", color);
-        JButton large = createStyledButton("Large", color);
+        JButton small = createStyledButton("Small - $2.49", color);
+        JButton med = createStyledButton("Medium - $3.49", color);
+        JButton large = createStyledButton("Large - $4.49", color);
 
         small.addActionListener(e -> {
             Drink d = new Drink(drinkName, 2.49f, "Small");

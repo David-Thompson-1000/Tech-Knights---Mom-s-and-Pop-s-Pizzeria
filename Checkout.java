@@ -32,7 +32,7 @@ public class Checkout {
         }
     }
 
-    public float process_payment(){
+    public double process_payment(){
         if(is_card){
             if(!customer.hasCard()){
                 throw new IllegalStateException("No card on file. Please add customers card info first.");

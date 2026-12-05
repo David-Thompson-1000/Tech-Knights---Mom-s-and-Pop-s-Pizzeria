@@ -18,11 +18,12 @@ public class EmployeeLookUp extends JFrame {
     private final JLabel profileImage = new JLabel();
 
     public EmployeeLookUp() {
-
         Employee testEmployee = new Employee();
-        Employee testTwo = new Employee();
+        testEmployee.name = "Jane Doe";
+        testEmployee.username = "admin";
+        testEmployee.password = "password123";
+        testEmployee.userID = 1;
         employeeList.add(testEmployee);
-        employeeList.add(testTwo);
         setTitle("Mom and Pop's Pizzeria - Employee Profile");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(800, 700);
@@ -58,7 +59,7 @@ public class EmployeeLookUp extends JFrame {
         left.setBackground(Color.WHITE);
         left.setBorder(new MatteBorder(0, 0, 0, 2, new Color(220,220,220)));
 
-        JLabel heading = new JLabel("Employees");
+        JLabel heading = new JLabel("Employee Profile");
         heading.setFont(new Font("Arial", Font.PLAIN, 18));
         heading.setBorder(new CompoundBorder(new MatteBorder(0,0,2,0,new Color(220,220,220)),
                 new EmptyBorder(18,22,14,10)));
@@ -111,7 +112,7 @@ public class EmployeeLookUp extends JFrame {
     }
 
     private JPanel employeeInfoColumn() {
-        setLayout(null);
+        //setLayout(null);
         JPanel right = new JPanel();
         right.setBackground(Color.WHITE);
         right.setBorder(new EmptyBorder(20,18,18,18));

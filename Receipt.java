@@ -22,13 +22,13 @@ public class Receipt {
         } else{
             System.out.println("Type:\tPickup");
         }
-        System.out.println(employeeName.getUser_name)
+        System.out.println(employeeName.getUsername());
 
         System.out.println();
         System.out.println("Qty\tItem\tTotal");
         System.out.println("----------------------------");
-        for(Menu_Item item : order.getItems()) {
-            System.out.println(item.getQuantity() + "\t" + item.getMenu_item_Name() + "\t$" + (item.getPrice() * item.getQuantity()));
+        for(Menu_Item item : order.items) {
+            System.out.println("\t" + item.menu_item_name + "\t$" + item.price);
         }
         System.out.println("----------------------------");
 
